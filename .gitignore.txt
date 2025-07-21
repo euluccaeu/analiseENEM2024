@@ -1,0 +1,2 @@
+# Arquivos grandes para ignorar
+RESULTADOS_2024.csv
