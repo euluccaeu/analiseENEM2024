@@ -2,11 +2,12 @@
 
 # P0: Importação de bibliotecas
 
+import os
+import sys
+
 import pandas as pd
 import numpy as np
 import plotly.express as px
-import requests
-import json
 
 print("--- INICIANDO ANÁLISE DE DADOS DO ENEM DE 2024 ---")
 
@@ -14,15 +15,20 @@ print("--- INICIANDO ANÁLISE DE DADOS DO ENEM DE 2024 ---")
 
 df = pd.DataFrame()
 try:
-    caminho_do_arquivo = r"C:\Users\lucca\OneDrive\Documentos\Dados ENEM 2024\DADOS\RESULTADOS_2024.csv"
+    caminho_do_arquivo = os.environ.get("ENEM_CSV_PATH")
+    if not caminho_do_arquivo:
+        if len(sys.argv) > 1:
+            caminho_do_arquivo = sys.argv[1]
+        else:
+            caminho_do_arquivo = "RESULTADOS_2024.csv"
     df = pd.read_csv(caminho_do_arquivo, encoding='latin1', sep=';')
     print("\n[SUCESSO] DataFrame carregado.")
 
 except FileNotFoundError:
-    print(f"\n[ERRO] Arquivo não encontrado no caminho: {caminho_do_arquivo}")
+    print(f"\n[ERRO] Arquivo não encontrado. Defina ENEM_CSV_PATH ou passe o caminho como argumento.")
     df = pd.DataFrame()
-except Exception as e:
-    print(f"\n[ERRO] Ocorreu um erro inesperado ao carregar o arquivo: {e}")
+except Exception:
+    print("\n[ERRO] Ocorreu um erro inesperado ao carregar o arquivo.")
 
 if not df.empty:
   
