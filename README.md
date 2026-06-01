@@ -26,7 +26,6 @@ Este projeto depende das seguintes bibliotecas Python:
 
 * **plotly.express:** Para a criação de gráficos interativos e visualizações de dados dinâmicas.
 
-* **requests e json:** Importadas no script, mas não utilizadas na versão atual. Podem ser reservadas para futuras implementações, como o consumo de uma API de dados.
 
 ## 🚀 Como Executar o Projeto
 Siga os passos abaixo para executar a análise em sua máquina local.
@@ -35,15 +34,18 @@ Siga os passos abaixo para executar a análise em sua máquina local.
 
 Garanta que você tenha o Python 3 instalado. Em seguida, instale as bibliotecas necessárias executando o seguinte comando no seu terminal:
 
-Bash
-
-pip install pandas numpy plotly
+```bash
+pip install -r requirements.txt
+```
 
 ### 2. Fonte de Dados
 
 Este script foi projetado para ler os dados a partir de um arquivo chamado RESULTADOS_2024.csv.
 
-#### Importante: O caminho para o arquivo está definido de forma fixa no código, portanto lembre-se de ajustá-lo nas suas análises. 
+#### O script procura o arquivo nesta ordem:
+1. Variável de ambiente `ENEM_CSV_PATH`
+2. Primeiro argumento da linha de comando (`python analisandoNotas.py caminho/para/RESULTADOS_2024.csv`)
+3. `RESULTADOS_2024.csv` no diretório corrente
 
 ### 3. Execução
 Com os pré-requisitos instalados e o caminho do arquivo de dados corrigido, basta executar o script:
